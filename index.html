@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Learning Assistant</title>
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha384-ZvpUoO/+PpL4ldLU4vX6cX2xGAJDNNO/sOsOBvauQnITPSUoJv2G4"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.2/chess.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="controls-panel">
+            <h1>Chess Learning Assistant ♟️</h1>
+            <p>A tool to help you analyze positions and learn the reasoning behind strong moves.</p>
+
+            <div class="control-group">
+                <button id="startBtn" class="btn">Start New Match</button>
+                <button id="endBtn" class="btn btn-danger">End Game</button>
+            </div>
+
+            <div class="control-group">
+                <h3>Choose Your Color</h3>
+                <div class="btn-group">
+                    <button id="playWhite" class="btn btn-color">Play as White</button>
+                    <button id="playBlack" class="btn btn-color">Play as Black</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Select Difficulty Level (ELO)</h3>
+                <div class="btn-group-elo">
+                    <button class="btn btn-elo" data-elo="800">800</button>
+                    <button class="btn btn-elo" data-elo="1200">1200</button>
+                    <button class="btn btn-elo active" data-elo="1500">1500</button>
+                    <button class="btn btn-elo" data-elo="2000">2000</button>
+                    <button class="btn btn-elo" data-elo="2500">2500</button>
+                </div>
+            </div>
+
+             <div class="control-group">
+                <h3>Enter Opponent's Move</h3>
+                <div class="move-input-group">
+                    <input type="text" id="moveInput" placeholder="e.g., e7e5">
+                    <button id="submitMove" class="btn">Submit</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="main-panel">
+            <div id="myBoard" class="chessboard"></div>
+            <div id="status">Make your first move or start a new match.</div>
+        </div>
+
+        <div class="info-panel">
+            <h2>Analysis & Explanation</h2>
+            <div class="info-box">
+                <h3>💡 Suggested Move:</h3>
+                <p id="suggestedMove">-</p>
+            </div>
+            <div class="info-box">
+                <h3>📊 Evaluation:</h3>
+                <p id="evaluation">-</p>
+            </div>
+            <div class="info-box">
+                <h3>🧠 Move Explanation:</h3>
+                <p id="explanation">The reason for the suggested move will appear here. Submit a move to get started.</p>
+            </div>
+             <div class="info-box">
+                <h3>📜 Move History (PGN):</h3>
+                <div id="pgn-history"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
